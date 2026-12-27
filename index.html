@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أعمال مدار | Madar Works</title>
+<link rel="icon" href="icon.png">
+<meta name="description" content="لوحات وأنظمة جاهزة للتجربة: منصة التعليم، العقار، المعلمة، الروضة، المدارس الأهلية، المحلات، الموظفين، المصروفات.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="madar.css?v=3">
+<style>
+:root{--c:#0f2747}
+.h{background:#fff;color:#0f2747;padding-block:clamp(24px,4vw,48px)}
+.h .w{display:grid;grid-template-columns:1fr auto;align-items:center;gap:16px clamp(20px,6vw,90px)}.h .lg{width:clamp(150px,24vw,290px);height:auto;display:block}
+.h h1{font-size:clamp(42px,8vw,86px);line-height:1.1}.h h1 span{display:block;font-size:.5em;font-weight:600;color:#0b7a63;text-align:right}
+.h p{font-size:18px;max-width:40ch;margin-top:12px}@media(max-width:620px){.h .w{grid-template-columns:1fr;justify-items:center;text-align:center}.h .lg{order:-1;width:190px}.h h1 span{text-align:center}}
+.gal{display:grid;grid-template-columns:repeat(3,1fr)}
+.gal a{color:var(--t);background:var(--b);text-decoration:none;padding:clamp(20px,2.6vw,36px);display:flex;flex-direction:column;gap:6px}
+.gal h2{font-size:clamp(22px,2.2vw,29px)}.gal bdi{font-size:14px;font-weight:600;opacity:.8}.gal p{margin-bottom:14px}
+.gal img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 10px 26px #0004;margin-top:auto;transition:transform .2s}.gal a:hover img{transform:translateY(-5px)}
+@media(min-width:941px){.gal a:first-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr;grid-template-rows:auto auto 1fr;column-gap:clamp(24px,5vw,80px)}.gal a:first-child>*{grid-column:1}.gal a:first-child h2{font-size:clamp(32px,4vw,52px);align-self:end}.gal a:first-child p{font-size:19px;max-width:34ch}.gal a:first-child img{grid-column:2;grid-row:1/4}}
+.gal a:focus-visible{outline-offset:-6px}
+@media(max-width:940px){.gal{grid-template-columns:1fr 1fr}}@media(max-width:620px){.gal{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="h"><div class="w"><div><h1>أعمال مدار<span lang="en" dir="ltr">Madar Works</span></h1><p>اختر أي لوحة وجرّبها بنفسك. البيانات تجريبية، ونفصّل لك مثلها على شغلك.</p><p class="ct"></p></div><img class="lg" src="logo.png" width="708" height="1000" alt="شعار مدار، بناء منصات ومواقع"></div></header>
+<main class="gal" id="gal"></main>
+<footer><div class="w"><h2>عندك شغل على الإكسل أو الواتساب؟ نسوي له لوحة</h2><p class="ct"></p></div></footer>
+<script src="madar.js?v=3"></script>
+<script>{
+const L=[['manassa','منصة التعليم','Teaching platform','الطالب يختار مواده ويرفع إيصاله، والمعلم يعتمد ويرسل رابط القناة','#0d1714','#fff'],
+['aqar','لوحة العقار','Real estate','المتأخرات والعقود والوحدات الشاغرة','#cfe9e1','#0f2747'],
+['muallima','لوحة المعلمة','Teacher','حضور الطالبات ومشاركاتهن وواجباتهن','#1d4a3c','#fff'],
+['rawda','لوحة الروضة','Kindergarten','وصول الأطفال ويومهم ومن استلمهم','#c9ebff','#0b3c5a'],
+['madrasa','لوحة المدرسة الأهلية','Private school','تحصيل الرسوم لكل صف وطالب','#6b1f2e','#fff'],
+['mahal','لوحة المحل','Shop','المبيعات والمخزون ونواقص المورّد','#ffd9a8','#5c2000'],
+['muwazafin','لوحة الموظفين','Staff','الدوام والغياب وطلبات الإجازة','#0a3fb0','#fff'],
+['masrufat','لوحة إدارة المصروفات','Expenses','كل بند مقابل ميزانيته','#ffd84a','#24212b'],
+['jana','لوحة جنى','Jana','سوق يربط المزارع بالفنادق والمطاعم','#0b0d0c','#b8f5d0','https://jana-mvp.netlify.app/'],
+['talaqa','لوحة طلاقة','Talaqa','تسمع الطفل وهو يقرأ وتصحّح له','#ffb18f','#3d1a0a']];
+$('gal').innerHTML=L.map(([f,n,e,d,b,t,u])=>`<a href="${u||f+'.html'}" style="--b:${b};--t:${t}"><h2>${n}</h2><bdi lang="en">${e}</bdi><p>${d}</p><img src="${f}.jpg" width="1200" height="750" alt="صورة ${n}"></a>`).join('');
+document.querySelectorAll('.ct').forEach(e=>e.innerHTML=contact());
+}</script>
+</body>
+</html>
